@@ -1,0 +1,28 @@
+/* Background */
+.home-page {
+  background: linear-gradient(to right, #f8f5ec, #fff8e1);
+  min-height: 100vh;
+}
+
+/* Hero section */
+.hero {
+  padding-top: 60px;
+}
+
+/* Image animation */
+.hero-img {
+  transition: 0.3s;
+}
+.hero-img:hover {
+  transform: scale(1.1);
+}
+
+/* Feature cards */
+.feature-card {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
