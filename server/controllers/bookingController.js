@@ -43,15 +43,29 @@ const getMyBookings = async (req, res) => {
 const updateBookingStatus = async (req, res) => {
   try {
     const { status } = req.body;
-    if (!['Booked', 'On the Way', 'Completed', 'Cancelled'].includes(status)) {
-      return res.status(400).json({ success: false, message: 'Invalid status' });
-    }
+
     const booking = await MyBooking.findOneAndUpdate(
       { _id: req.params.id, user: req.user._id },
       { status },
       { new: true }
-    ).populate('car');
-    if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
+    );
+
+    res.json({ success: true, booking });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+const updateBookingStatusAdmin = async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const booking = await MyBooking.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true }
+    );
+
     res.json({ success: true, booking });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -77,4 +91,11 @@ const getAllBookingsAdmin = async (req, res) => {
   }
 };
 
-module.exports = { bookRide, getMyBookings, updateBookingStatus, deleteBooking, getAllBookingsAdmin };
+module.exports = {
+  bookRide,
+  getMyBookings,
+  updateBookingStatus,
+  deleteBooking,
+  getAllBookingsAdmin,
+  updateBookingStatusAdmin
+};

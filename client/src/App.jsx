@@ -17,6 +17,7 @@ import Acabs from './pages/admin/Acabs';
 import Acabedit from './pages/admin/Acabedit';
 import Addcar from './pages/admin/Addcar';
 import Bookings from './pages/admin/Bookings';
+import UserView from './pages/admin/UserView'; // ✅ ADDED
 
 function PrivateUser({ children }) {
   const { user } = useAuth();
@@ -34,24 +35,35 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* Public */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+
+        {/* User */}
         <Route path="/user" element={<PrivateUser><Uhome /></PrivateUser>} />
         <Route path="/user/cabs" element={<PrivateUser><Cabs /></PrivateUser>} />
         <Route path="/user/book/:id" element={<PrivateUser><BookCab /></PrivateUser>} />
         <Route path="/user/my-bookings" element={<PrivateUser><MyBookings /></PrivateUser>} />
 
+        {/* Admin */}
         <Route path="/admin/login" element={<Alogin />} />
         <Route path="/admin" element={<PrivateAdmin><Ahome /></PrivateAdmin>} />
         <Route path="/admin/users" element={<PrivateAdmin><Users /></PrivateAdmin>} />
+
+        {/* ✅ VIEW USER */}
+        <Route path="/admin/user/:id" element={<PrivateAdmin><UserView /></PrivateAdmin>} />
+
         <Route path="/admin/users/edit/:id" element={<PrivateAdmin><UserEdit /></PrivateAdmin>} />
         <Route path="/admin/cabs" element={<PrivateAdmin><Acabs /></PrivateAdmin>} />
         <Route path="/admin/cabs/edit/:id" element={<PrivateAdmin><Acabedit /></PrivateAdmin>} />
         <Route path="/admin/add-cab" element={<PrivateAdmin><Addcar /></PrivateAdmin>} />
         <Route path="/admin/bookings" element={<PrivateAdmin><Bookings /></PrivateAdmin>} />
 
+        {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
+
       </Routes>
     </BrowserRouter>
   );

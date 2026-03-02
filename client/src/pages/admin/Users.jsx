@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; // ✅ correct import
 import API from '../../api/axios';
 import Anav from '../../components/Anav';
 
 export default function Users() {
   const [users, setUsers] = useState([]);
+  const navigate = useNavigate(); // ✅ must be here (TOP inside component)
 
   useEffect(() => {
-    API.get('/admin/users').then(({ data }) => setUsers(data.users || [])).catch(() => setUsers([]));
+    API.get('/admin/users')
+      .then(({ data }) => setUsers(data.users || []))
+      .catch(() => setUsers([]));
   }, []);
 
   const deleteUser = async (id) => {
@@ -25,6 +28,7 @@ export default function Users() {
       <Anav />
       <div className="container py-4">
         <h3 className="text-center mb-4">Users</h3>
+
         <div className="table-responsive">
           <table className="table table-bordered bg-white rounded">
             <thead className="table-warning">
@@ -36,6 +40,7 @@ export default function Users() {
                 <th>Operation</th>
               </tr>
             </thead>
+
             <tbody>
               {users.map((u, i) => (
                 <tr key={u._id}>
@@ -43,14 +48,35 @@ export default function Users() {
                   <td className="small">{u._id}</td>
                   <td>{u.name}</td>
                   <td>{u.email}</td>
+
                   <td>
-                    <Link to={`/admin/users/edit/${u._id}`} className="btn btn-sm btn-outline-secondary me-1">Edit</Link>
-                    <button type="button" className="btn btn-sm btn-outline-danger me-1" onClick={() => deleteUser(u._id)}>Delete</button>
-                    <span className="btn btn-sm btn-warning">View</span>
+                    <Link
+                      to={`/admin/users/edit/${u._id}`}
+                      className="btn btn-sm btn-outline-secondary me-1"
+                    >
+                      Edit
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-danger me-1"
+                      onClick={() => deleteUser(u._id)}
+                    >
+                      Delete
+                    </button>
+
+                    {/* ✅ VIEW BUTTON FIXED */}
+                    <button
+                      className="btn btn-sm btn-warning"
+                      onClick={() => navigate(`/admin/user/${u._id}`)}
+                    >
+                      View
+                    </button>
                   </td>
                 </tr>
               ))}
             </tbody>
+
           </table>
         </div>
       </div>
